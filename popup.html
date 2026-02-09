@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DSA Problem Tracker</h1>
+    </header>
+    
+    <div id="problem-info" class="section">
+      <h2>Current Problem</h2>
+      <div id="problem-details">
+        <p class="loading">Loading problem data...</p>
+      </div>
+    </div>
+
+    <div id="settings-section" class="section">
+      <h2>Settings</h2>
+      <div class="form-group">
+        <label for="sheet-id">Google Sheet ID:</label>
+        <input type="text" id="sheet-id" placeholder="Enter your Google Sheet ID">
+        <button id="save-settings">Save Settings</button>
+      </div>
+      <div class="form-group">
+        <button id="auth-button">Authorize Google Sheets</button>
+        <span id="auth-status"></span>
+        <div id="brave-notice" style="display: none; margin-top: 8px; padding: 8px; background: #fff4d1; border-radius: 4px; font-size: 11px; color: #d97706;">
+          Brave users: If authorization fails, disable Brave Shields for accounts.google.com
+        </div>
+      </div>
+      <div class="form-group" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd;">
+        <label style="font-size: 12px; color: #666;">Alternative: Auto-Refresh Token (Advanced)</label>
+        <input type="text" id="client-id" placeholder="Your OAuth Client ID" style="font-size: 12px; margin-bottom: 4px;">
+        <input type="text" id="client-secret" placeholder="Your OAuth Client Secret" style="font-size: 12px; margin-bottom: 4px;">
+        <input type="password" id="refresh-token" placeholder="Refresh Token from OAuth Playground" style="font-size: 12px;">
+        <button id="use-refresh-token" style="font-size: 12px; padding: 6px 12px;">Setup Auto-Refresh</button>
+        <a href="https://developers.google.com/oauthplayground" target="_blank" style="display: block; margin-top: 4px; font-size: 11px; color: #ffa116;">Get refresh token from OAuth Playground →</a>
+        <div style="font-size: 10px; color: #666; margin-top: 4px;">
+          ℹ️ Refresh tokens auto-renew access tokens. In OAuth Playground, check "Auto-refresh the token" before authorizing.
+        </div>
+      </div>
+    </div>
+
+    <div id="actions" class="section">
+      <button id="add-problem" class="primary-btn" disabled>
+        Add to Sheet
+      </button>
+      <button id="mark-solved" class="secondary-btn hidden">
+        Mark as Solved
+      </button>
+      <button id="star-problem" class="secondary-btn" disabled>
+        Star Problem
+      </button>
+      <button id="refresh-data" class="secondary-btn">
+        Refresh Problem Data
+      </button>
+      <button id="show-revisions" class="secondary-btn">
+        Problems to Revise
+      </button>
+    </div>
+
+    <div id="revision-section" class="section hidden">
+      <h2>Problems to Revise</h2>
+      <div id="revision-list">
+        <p class="loading">Loading revision suggestions...</p>
+      </div>
+      <button id="close-revisions" class="secondary-btn">Close</button>
+    </div>
+
+    <div id="status-message" class="hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
